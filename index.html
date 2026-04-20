@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweets Shop Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #7f67be;
+            --primary-dark: #5b4a92;
+            --bg-color: #f3efff; 
+            --card-bg: #ffffff;
+            --text-dark: #1a1a1a;
+            --danger: #ff4757;
+            --shadow-color: rgba(127, 103, 190, 0.2); 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+        }
+
+        body {
+            background-color: #dcd1f1; 
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background: var(--bg-color);
+            position: relative;
+            padding-bottom: 120px;
+            transition: filter 0.4s ease;
+        }
+
+        header {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(127, 103, 190, 0.1);
+        }
+
+        .search-bar {
+            background: #f1f2f6;
+            border-radius: 12px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            margin-left: 10px;
+            width: 100%;
+            outline: none;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .product-title {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        /* Кнопка + на всю ширину, але вузька */
+        .add-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 100%; 
+            padding: 12px; /* Вужча по вертикалі */
+            border-radius: 15px;
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-btn:active { transform: scale(0.96); background: var(--primary-dark); }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            box-shadow: 0 -5px 25px rgba(127, 103, 190, 0.15);
+            border-radius: 30px 30px 0 0;
+            z-index: 20;
+        }
+
+        .nav-item {
+            font-size: 28px; 
+            cursor: pointer;
+            position: relative;
+            color: #bbb;
+        }
+        
+        .nav-item.active { color: var(--primary-color); }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: var(--danger);
+            color: white;
+            font-size: 16px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 100;
+        }
+
+        .cart-modal {
+            background: var(--bg-color); /* Фон кошика як у сайту */
+            width: 100%;
+            max-width: 480px;
+            border-radius: 40px 40px 0 0;
+            padding: 30px 20px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        /* Стильний список товарів у кошику */
+        .cart-item {
+            background: white;
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(127, 103, 190, 0.1);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .cart-item img { width: 60px; height: 60px; object-fit: contain; margin-right: 15px; }
+
+        .read-more-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px; 
+            border-radius: 15px;
+            font-size: 24px; /* Компактніша */
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* Галочка з покращеним контрастом */
+        .success-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(127, 103, 190, 0.1);
+            backdrop-filter: blur(25px); 
+            -webkit-backdrop-filter: blur(25px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .checkmark-icon {
+            font-size: 220px; 
+            color: var(--primary-dark); /* Темніший колір для контрасту */
+            filter: drop-shadow(0 0 15px white); /* Білий ореол навколо галочки */
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+        }
+        .animate-cart { animation: bounce 0.4s ease; }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="mainApp">
+    <header>
+        <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" placeholder="Search for sweets...">
+        </div>
+    </header>
+
+    <main class="product-grid" id="productGrid"></main>
+
+    <nav class="bottom-nav">
+        <div class="nav-item">🏠</div>
+        <div class="nav-item" id="cartContainer" onclick="toggleCart()">
+            🛒
+            <div class="cart-badge" id="cartBadge">0</div>
+        </div>
+        <div class="nav-item">👤</div>
+        <div class="nav-item active">≡</div>
+    </nav>
+</div>
+
+<div class="cart-overlay" id="cartOverlay">
+    <div class="cart-modal">
+        <h2 style="font-size: 32px; margin-bottom: 20px; text-align: center; color: var(--primary-dark);">My Cart</h2>
+        <div id="cartItemsContainer"></div>
+        <button class="read-more-btn" onclick="showSuccess()">Read More</button>
+        <div onclick="toggleCart()" style="text-align:center; margin-top:20px; font-size:18px; color:#999; cursor:pointer;">Close</div>
+    </div>
+</div>
+
+<div class="success-screen" id="successScreen" onclick="hideSuccess()">
+    <div class="checkmark-icon">✓</div>
+</div>
+
+<script>
+    const products = [
+        { id: 1, name: "Haribo Dragibus", img: "https://i.pinimg.com/1200x/af/20/1e/af201e8307cde0421e63435727d04202.jpg" },
+        { id: 2, name: "Oreo Biscuits", img: "https://i.pinimg.com/1200x/86/10/c8/8610c8cd534301742f49fbc5d86ed9e6.jpg" },
+        { id: 3, name: "M&M's Crispy", img: "https://i.pinimg.com/1200x/50/08/76/50087645a2df9eda157c8872cd7cbedb.jpg" },
+        { id: 4, name: "Cadbury Dairy Milk", img: "https://i.pinimg.com/736x/06/64/3a/06643af366c853006b237c3457852675.jpg" },
+        { id: 5, name: "Nutella Chocolate", img: "https://i.pinimg.com/1200x/b9/12/be/b912be58fd415901f4cb65e084b6b337.jpg" },
+        { id: 6, name: "Kinder Cards", img: "https://i.pinimg.com/1200x/67/fc/66/67fc660adfd6656506dcd78e627acd5a.jpg" }
+    ];
+
+    let cart = [];
+
+    function renderProducts() {
+        const grid = document.getElementById('productGrid');
+        grid.innerHTML = products.map(p => `
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="${p.img}" class="product-image">
+                </div>
+                <div class="product-title">${p.name}</div>
+                <button class="add-btn" onclick="addToCart(${p.id})">+</button>
+            </div>
+        `).join('');
+    }
+
+    function addToCart(id) {
+        const product = products.find(p => p.id === id);
+        const existing = cart.find(item => item.id === id);
+        if (existing) { existing.quantity++; } else { cart.push({ ...product, quantity: 1 }); }
+        updateCartUI();
+        const cartIcon = document.getElementById('cartContainer');
+        cartIcon.classList.remove('animate-cart');
+        void cartIcon.offsetWidth; 
+        cartIcon.classList.add('animate-cart');
+    }
+
+    function updateCartUI() {
+        const badge = document.getElementById('cartBadge');
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        badge.innerText = totalItems;
+        badge.style.display = totalItems > 0 ? 'flex' : 'none';
+
+        const container = document.getElementById('cartItemsContainer');
+        container.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <img src="${item.img}">
+                <div style="flex:1; font-size:18px;">${item.name}</div>
+                <div style="font-size:24px; color:var(--primary-color);">x${item.quantity}</div>
+            </div>
+        `).join('');
+    }
+
+    function toggleCart() {
+        const overlay = document.getElementById('cartOverlay');
+        overlay.style.display = overlay.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function showSuccess() {
+        document.getElementById('cartOverlay').style.display = 'none';
+        document.getElementById('successScreen').style.display = 'flex';
+        document.getElementById('mainApp').style.filter = 'blur(25px)';
+    }
+
+    function hideSuccess() {
+        document.getElementById('successScreen').style.display = 'none';
+        document.getElementById('mainApp').style.filter = 'none';
+    }
+
+    renderProducts();
+</script>
+
+</body>
+</html>
